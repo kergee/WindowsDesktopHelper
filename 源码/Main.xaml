@@ -1,0 +1,355 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Windows 桌面排障助手 3.4.1" AllowDrop="True"
+ Background="#F2F5F9" Foreground="#172C46" FontFamily="Microsoft YaHei UI, Segoe UI"
+ FontSize="13" Width="680" Height="762" MinWidth="600" MinHeight="540"
+ WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#193651"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="BorderBrush" Value="#CEDAE7"/>
+   <Setter Property="Padding" Value="13,0"/><Setter Property="MinHeight" Value="33"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Button">
+     <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+      BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#3583D8"/><Setter Property="Opacity" Value="0.85"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.68"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#2374CE"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="Primary" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#1058AF"/><Setter Property="BorderBrush" Value="#1058AF"/>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Foreground" Value="#566C84"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="RadioButton">
+     <Border x:Name="Tab" Background="Transparent" Padding="10,10" BorderThickness="0,0,0,2" BorderBrush="Transparent">
+      <ContentPresenter HorizontalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="#F6F9FD"/></Trigger>
+      <Trigger Property="IsChecked" Value="True">
+       <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#115FB8"/>
+       <Setter TargetName="Tab" Property="BorderBrush" Value="#186AC9"/>
+      </Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Note" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#536A83"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style x:Key="Separator" TargetType="Border">
+   <Setter Property="Height" Value="1"/><Setter Property="Background" Value="#E5EBF2"/><Setter Property="Margin" Value="0,12"/>
+  </Style>
+  <Style x:Key="Panel" TargetType="Border">
+   <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="10"/>
+   <Setter Property="BorderBrush" Value="#DCE4EF"/><Setter Property="BorderThickness" Value="1"/>
+  </Style>
+ </Window.Resources>
+ <DockPanel Margin="16,14,16,12">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+   <CheckBox Name="OnTop" DockPanel.Dock="Right" Margin="12,0,3,0" Foreground="#456079" FontSize="12" VerticalAlignment="Center" VerticalContentAlignment="Center" Cursor="Hand" Content="本工具置顶" ToolTip="让桌面排障助手保持在其他窗口上方"/>
+   <Button Name="ShellMenu" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="12" Padding="9,0" Visibility="Collapsed" Content="添加右键菜单…" ToolTip="在资源管理器的「显示更多选项」里添加或移除解锁入口"/>
+   <Border Style="{StaticResource Panel}" HorizontalAlignment="Left" Padding="3,0">
+    <UniformGrid Columns="2" Width="300">
+     <RadioButton GroupName="Tools" Name="WindowMode" IsChecked="True" ToolTip="查找窗口所属进程，调整置顶和不透明度">
+      <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE737;" Margin="0,0,8,0" VerticalAlignment="Center"/><TextBlock Text="窗口管理"/></StackPanel>
+     </RadioButton>
+     <RadioButton GroupName="Tools" Name="FileMode" ToolTip="查找占用进程，解除占用或删除目标">
+      <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE8B7;" Margin="0,0,8,0" VerticalAlignment="Center"/><TextBlock Text="文件占用与解锁"/></StackPanel>
+     </RadioButton>
+    </UniformGrid>
+   </Border>
+  </DockPanel>
+  <Grid>
+  <DockPanel Name="WindowArea">
+  <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <Border Name="Pick" Cursor="Cross" Padding="15,12" CornerRadius="9" ToolTip="按住左键拖动，松开取点，Esc 取消">
+    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.4"><GradientStop Color="#114890" Offset="0"/><GradientStop Color="#1369C5" Offset="1"/></LinearGradientBrush></Border.Background>
+    <DockPanel>
+     <Grid Width="36" Height="36" Margin="0,0,13,0">
+      <Ellipse Margin="5" Stroke="#D6EDFF" StrokeThickness="2"/>
+      <Path Data="M18,0 V10 M18,26 V36 M0,18 H10 M26,18 H36" Stroke="White" StrokeThickness="2"/>
+      <Ellipse Width="6" Height="6" Fill="#7EF6DF"/>
+     </Grid>
+     <StackPanel VerticalAlignment="Center">
+      <TextBlock Name="Heading" Foreground="White" FontWeight="SemiBold" Text="拖动准星到目标窗口" FontSize="16" TextTrimming="CharacterEllipsis"/>
+      <TextBlock Name="Hint" Foreground="#E6F5FF" FontSize="12" Margin="0,3,0,0" Text="松开鼠标，查看进程和控件" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+   <Button Grid.Column="1" Name="Delay" Margin="9,0,0,0" ToolTip="工具隐藏 3 秒，把鼠标停在目标位置即可">
+    <StackPanel>
+     <Grid Width="20" Height="20" Margin="0,0,0,5"><Ellipse Stroke="#185AA7" StrokeThickness="1.6" Margin="2"/><Path Data="M10,5 V10 L14,12" Stroke="#185AA7" StrokeThickness="1.7"/></Grid>
+     <TextBlock Text="延时 3 秒"/>
+    </StackPanel>
+   </Button>
+   <Button Grid.Column="2" Name="ToggleList" Margin="9,0,0,0" ToolTip="按进程、标题或 PID 选择窗口">
+    <StackPanel>
+     <Path Width="20" Height="20" Margin="0,0,0,5" Data="M1,4 H4 M7,4 H19 M1,10 H4 M7,10 H19 M1,16 H4 M7,16 H19" Stroke="#185AA7" StrokeThickness="1.7"/>
+     <TextBlock Name="ToggleText" Text="刷新列表"/>
+    </StackPanel>
+   </Button>
+  </Grid>
+  <DockPanel DockPanel.Dock="Bottom" LastChildFill="True" Margin="1,11,1,0">
+   <TextBlock Name="Status" Style="{StaticResource Note}" TextWrapping="NoWrap" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="拖动准星或从列表选择窗口"/>
+  </DockPanel>
+  <Grid>
+  <Border Name="ListPage" Style="{StaticResource Panel}" Padding="17,15,17,10">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+     <Button Name="Back" Content="返回详情" DockPanel.Dock="Right" Visibility="Collapsed"/>
+     <TextBlock Name="ListTitle" FontSize="17" FontWeight="SemiBold" Text="已打开的窗口" VerticalAlignment="Center"/>
+    </DockPanel>
+    <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="#C6D6E8" Background="#F8FAFC" CornerRadius="6" Margin="0,0,0,9" Padding="11,8">
+     <DockPanel>
+      <Grid DockPanel.Dock="Left" Width="18" Height="18" Margin="0,0,9,0">
+       <Ellipse Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Top" Stroke="#54718E" StrokeThickness="1.5"/>
+       <Path Data="M10,10 L16,16" Stroke="#54718E" StrokeThickness="1.7"/>
+      </Grid>
+      <Grid>
+       <TextBlock Name="Placeholder" Text="搜索窗口标题、进程名或 PID" Foreground="#6D829A" IsHitTestVisible="False"/>
+       <TextBox Name="Search" BorderThickness="0" Padding="0" Background="Transparent" VerticalContentAlignment="Center" AutomationProperties.Name="搜索窗口"/>
+      </Grid>
+     </DockPanel>
+    </Border>
+    <Grid>
+     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Name="ListScroll">
+      <StackPanel Name="Items"/>
+     </ScrollViewer>
+     <TextBlock Name="NoResults" Text="没有匹配的窗口" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#587088"/>
+    </Grid>
+   </DockPanel>
+  </Border>
+  <DockPanel Name="Details" Visibility="Collapsed">
+   <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+    <Button Name="Location" DockPanel.Dock="Right" Content="打开文件位置"/>
+    <StackPanel Orientation="Horizontal">
+     <Button Name="CopyId" Content="复制 PID" Style="{StaticResource Primary}"/>
+     <Button Name="CopyAll" Content="复制详情" Margin="8,0,0,0" ToolTip="包含窗口标题与路径，不含启动参数"/>
+    </StackPanel>
+   </DockPanel>
+   <Border Style="{StaticResource Panel}">
+    <DockPanel>
+     <DockPanel DockPanel.Dock="Top" Margin="17,15,17,14">
+      <Button Name="Refresh" DockPanel.Dock="Right" Content="刷新" ToolTip="刷新当前窗口和进程状态 (F5)" VerticalAlignment="Center" Margin="10,0,0,0"/>
+      <Border Name="Badge" DockPanel.Dock="Right" CornerRadius="5" Padding="8,4" Background="#E4F5EF" VerticalAlignment="Center" Margin="7,0,0,0">
+       <TextBlock Name="Health" FontSize="12" FontWeight="SemiBold" Text="检测中"/>
+      </Border>
+      <Image Name="Logo" Width="33" Height="33" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <StackPanel VerticalAlignment="Center">
+       <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Name="Pid" Foreground="#125DB1" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+        <TextBlock Name="Exe" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+       </DockPanel>
+       <TextBlock Name="Caption" Foreground="#50657F" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+      </StackPanel>
+     </DockPanel>
+     <Border DockPanel.Dock="Top" Height="1" Background="#E4EAF3"/>
+     <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="10,0">
+      <RadioButton Name="WinTab" GroupName="Tabs" IsChecked="True" Content="窗口与控件"/>
+      <RadioButton Name="ProcTab" GroupName="Tabs" Content="进程与签名"/>
+      <RadioButton Name="ActTab" GroupName="Tabs" Content="置顶与不透明度"/>
+     </UniformGrid>
+     <Border DockPanel.Dock="Top" Height="1" Background="#E4EAF3"/>
+     <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="17,10,17,14">
+      <Grid>
+       <StackPanel Name="WinView">
+        <StackPanel Name="WinRows"/>
+        <Border Style="{StaticResource Separator}" Margin="0,8"/>
+        <StackPanel Name="ElementRows"/>
+        <Border Name="Protected" Background="#EFF5FD" Padding="12" CornerRadius="6" Margin="0,8,0,0" Visibility="Collapsed">
+         <StackPanel>
+          <TextBlock Name="ManagerHelp" Style="{StaticResource Note}"/>
+          <Button Name="Manager" HorizontalAlignment="Left" Margin="0,9,0,0" Content="打开 Windows 凭据管理器"/>
+         </StackPanel>
+        </Border>
+       </StackPanel>
+       <StackPanel Name="ProcView" Visibility="Collapsed">
+        <StackPanel Name="FileRows"/>
+        <Border Style="{StaticResource Separator}" Margin="0,7"/>
+        <StackPanel Name="ProcRows"/>
+        <DockPanel Margin="0,6,0,4">
+         <Button Name="ShowArgs" DockPanel.Dock="Left" Content="查看启动参数"/>
+         <TextBlock Style="{StaticResource Note}" VerticalAlignment="Center" Margin="10,0,0,0" Text="参数可能包含隐私，复制详情时会排除。"/>
+        </DockPanel>
+        <TextBlock Name="Args" Margin="0,6,0,2" TextWrapping="Wrap" Visibility="Collapsed"/>
+        <StackPanel Name="ChildRows" Margin="0,6,0,0"/>
+       </StackPanel>
+       <StackPanel Name="ActView" Visibility="Collapsed">
+        <DockPanel>
+         <Button Name="Pin" DockPanel.Dock="Right" Content="置顶目标窗口" VerticalAlignment="Center" Margin="12,0,0,0"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Name="PinState" FontWeight="SemiBold" FontSize="14"/>
+          <TextBlock Name="OpNote" Margin="0,4,0,0" Style="{StaticResource Note}"/>
+         </StackPanel>
+        </DockPanel>
+        <Border Style="{StaticResource Separator}"/>
+        <DockPanel>
+         <TextBlock DockPanel.Dock="Right" Name="Percent" Foreground="#125DB1" FontWeight="SemiBold" FontSize="14"/>
+         <TextBlock Text="窗口不透明度" FontWeight="SemiBold" FontSize="14"/>
+        </DockPanel>
+        <Border Name="OpacityDemo" Padding="14,9" CornerRadius="7" Background="#F1F6FC" Margin="0,9,0,0">
+         <DockPanel>
+          <Grid Width="145" Height="78" Margin="0,0,17,0" IsHitTestVisible="False">
+           <Border Width="111" Height="62" HorizontalAlignment="Left" VerticalAlignment="Top" Background="White" BorderThickness="1" BorderBrush="#B6D1E3" CornerRadius="5">
+            <Grid Margin="8,7">
+             <Path Data="M0,1 H48 M0,6 H22" StrokeThickness="2" Stroke="#7196AA"/>
+             <StackPanel VerticalAlignment="Bottom" Orientation="Horizontal">
+              <Rectangle Height="11" Width="12" Fill="#069677" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1"/>
+              <Rectangle Height="25" Width="12" Margin="5,0,0,0" Fill="#069677" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1"/>
+              <Rectangle Height="18" Width="12" Margin="5,0,0,0" Fill="#069677" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1"/>
+              <Rectangle Height="31" Width="12" Margin="5,0,0,0" Fill="#069677" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1"/>
+              <Rectangle Height="24" Width="12" Margin="5,0,0,0" Fill="#069677" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1"/>
+             </StackPanel>
+            </Grid>
+           </Border>
+           <Border Name="PreviewWindow" Width="111" Height="62" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#155CB2" CornerRadius="5">
+            <Grid Margin="10,9">
+             <Path Data="M0,2 H40" Stroke="White" StrokeThickness="4"/>
+             <Path Data="M0,16 H89 M0,24 H75 M0,32 H83 M0,40 H54" Stroke="#BCDDFC" StrokeThickness="2"/>
+            </Grid>
+           </Border>
+          </Grid>
+          <StackPanel VerticalAlignment="Center">
+           <TextBlock Name="PreviewLabel" Foreground="#164F92" FontWeight="SemiBold" Text="效果预览"/>
+           <TextBlock Style="{StaticResource Note}" Margin="0,5,0,0" LineHeight="19" Text="数值越低，背后的内容越清楚。&#10;对照两份资料时，可以把参考窗口置顶并调到 70%。"/>
+          </StackPanel>
+         </DockPanel>
+        </Border>
+        <DockPanel Margin="0,10,0,0">
+         <Button DockPanel.Dock="Right" Name="SetOpacity" Content="应用到目标窗口" Style="{StaticResource Primary}" Margin="16,0,0,0" VerticalAlignment="Top"/>
+         <StackPanel>
+          <Slider Name="OpacitySlider" Minimum="35" Maximum="100" Value="100" TickFrequency="5" SmallChange="5" LargeChange="10" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" AutomationProperties.Name="目标窗口不透明度" AutomationProperties.HelpText="拖动只改变示意图，点击应用到目标窗口后生效"/>
+          <DockPanel Margin="2,3">
+           <TextBlock DockPanel.Dock="Right" Style="{StaticResource Note}" Text="100%  完全不透明"/>
+           <TextBlock Style="{StaticResource Note}" Text="35%  更透明"/>
+          </DockPanel>
+         </StackPanel>
+        </DockPanel>
+        <TextBlock Name="LayerNote" Style="{StaticResource Note}" Margin="0,6,0,0"/>
+        <Border Style="{StaticResource Separator}"/>
+        <DockPanel>
+         <Button Name="Undo" DockPanel.Dock="Left" Content="恢复窗口原状" ToolTip="一起恢复原来的置顶和不透明度" VerticalAlignment="Center"/>
+         <TextBlock Style="{StaticResource Note}" Margin="14,0,0,0" VerticalAlignment="Center" Text="同时恢复置顶和不透明度。正常退出时也会尝试恢复，保留应用自行做的更改。"/>
+        </DockPanel>
+       </StackPanel>
+      </Grid>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+  </DockPanel>
+  </Grid>
+  </DockPanel>
+  <DockPanel Name="FileArea" Visibility="Collapsed">
+   <Border DockPanel.Dock="Top" Style="{StaticResource Panel}" Padding="15,13" Margin="0,0,0,12">
+    <StackPanel>
+     <DockPanel Margin="0,0,0,12">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+       <Button Name="BrowseFile" Content="选文件" Margin="0,0,7,0"/>
+       <Button Name="BrowseFolder" Content="选文件夹"/>
+      </StackPanel>
+      <StackPanel>
+       <TextBlock Name="TargetName" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" Text="谁在使用这个文件或文件夹？"/>
+       <TextBlock Name="TargetTip" Margin="0,4,0,0" Style="{StaticResource Note}" Text="拖入一个目标，或粘贴完整路径后按回车。"/>
+      </StackPanel>
+     </DockPanel>
+     <DockPanel>
+      <Button Name="Scan" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="开始检测" Margin="9,0,0,0" MinWidth="96"/>
+      <Border BorderBrush="#C8D6E6" BorderThickness="1" Background="#F7FAFD" CornerRadius="6" Padding="10,7">
+       <Grid>
+        <TextBlock Name="PathHint" Foreground="#6A8099" Text="本地文件或文件夹路径" IsHitTestVisible="False" VerticalAlignment="Center"/>
+        <TextBox Name="FilePath" AutomationProperties.Name="目标路径" Padding="0" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" AllowDrop="False"/>
+       </Grid>
+      </Border>
+     </DockPanel>
+     <ProgressBar Name="Progress" IsIndeterminate="True" Height="3" Margin="0,10,0,0" Visibility="Collapsed"/>
+    </StackPanel>
+   </Border>
+   <TextBlock Name="FileStatus" DockPanel.Dock="Bottom" Style="{StaticResource Note}" Margin="2,10,0,0" MaxHeight="58" TextTrimming="CharacterEllipsis" Text="检测只读取占用和文件属性，未确认前不会更改文件。"/>
+   <Border Style="{StaticResource Panel}" Padding="16,14">
+    <Grid>
+      <ScrollViewer Name="EmptyState" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalContentAlignment="Center">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="405">
+      <TextBlock Text="&#xE8B7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#2467B3" FontSize="42" HorizontalAlignment="Center"/>
+      <TextBlock Name="EmptyTitle" Text="拖入文件或文件夹，查找占用进程" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="17" Margin="0,16,0,8"/>
+      <TextBlock Name="EmptyText" Style="{StaticResource Note}" TextAlignment="Center" LineHeight="21" Text="解锁会保留文件。删除需要另行确认。&#10;添加右键菜单后，也可以从资源管理器直接检测。"/>
+      </StackPanel>
+      </ScrollViewer>
+     <DockPanel Name="Results" Visibility="Collapsed">
+      <StackPanel DockPanel.Dock="Top">
+       <TextBlock Name="ResultTitle" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="17"/>
+       <TextBlock Name="Summary" Style="{StaticResource Note}" Margin="0,5,0,0"/>
+       <Border Name="NoticeBox" Margin="0,11,0,8" Background="#EAF3FF" Padding="11,8" CornerRadius="6">
+        <TextBlock Name="Notice" TextWrapping="Wrap" Foreground="#1C4C79" LineHeight="20"/>
+       </Border>
+      </StackPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+       <Button Name="Review" DockPanel.Dock="Right" Padding="10,0" Content="强制删除…" Foreground="#A22F25" BorderBrush="#E6C2BF" ToolTipService.ShowOnDisabled="True" ToolTip="默认移入回收站，确认页可选择永久删除"/>
+       <Button Name="Unlock" DockPanel.Dock="Right" Style="{StaticResource Primary}" Padding="12,0" Margin="0,0,8,0" Content="强制解锁…" Visibility="Collapsed" ToolTip="只处理冲突路径上的占用，保留原文件" ToolTipService.ShowOnDisabled="True"/>
+       <Button Name="Batch" DockPanel.Dock="Right" Padding="10,0" Margin="0,0,8,0" Content="强制终止全部…" Foreground="#A22F25" BorderBrush="#E6C2BF" Visibility="Collapsed" ToolTipService.ShowOnDisabled="True"/>
+       <StackPanel Orientation="Horizontal">
+        <Button Name="CopyUsage" Padding="8,0" Content="复制报告"/>
+        <Button Name="RevealPath" Padding="8,0" Margin="6,0,0,0" Content="定位目标"/>
+       </StackPanel>
+      </DockPanel>
+      <ScrollViewer Name="FileScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel Name="Holders"/>
+      </ScrollViewer>
+     </DockPanel>
+     <DockPanel Name="BatchPage" Visibility="Collapsed">
+      <StackPanel DockPanel.Dock="Top">
+       <TextBlock Name="BatchHeading" FontSize="17" FontWeight="SemiBold" Text="选择要终止的进程"/>
+       <TextBlock Name="BatchPath" Style="{StaticResource Note}" Margin="0,5,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+       <Border Background="#FFF2E6" CornerRadius="6" Padding="11,8" Margin="0,10,0,8">
+        <TextBlock Name="BatchWarning" TextWrapping="Wrap" Foreground="#7F3A10" LineHeight="20"/>
+       </Border>
+       <DockPanel Margin="2,0,3,8">
+        <TextBlock DockPanel.Dock="Right" Name="BatchCount" Foreground="#48617C" VerticalAlignment="Center"/>
+        <CheckBox Name="AllOwners" Content="全选可终止进程" VerticalContentAlignment="Center" Cursor="Hand" FontWeight="SemiBold"/>
+       </DockPanel>
+      </StackPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+       <Button Name="RunBatch" DockPanel.Dock="Right" Background="#AC3429" Foreground="White" BorderBrush="#AC3429" Content="确认强制终止" IsEnabled="False"/>
+       <Button Name="CloseSelected" DockPanel.Dock="Right" Content="请求正常关闭" Visibility="Collapsed" Margin="0,0,8,0" ToolTip="只请求勾选且有主窗口的程序正常退出，保留保存提示，不会强制终止"/>
+       <Button Name="CheckAgain" DockPanel.Dock="Right" Content="仅复检" Margin="0,0,8,0"/>
+       <Button Name="BackBatch" Content="返回结果" HorizontalAlignment="Left"/>
+      </DockPanel>
+      <ScrollViewer Name="BatchScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel Name="OwnerChoices"/>
+      </ScrollViewer>
+     </DockPanel>
+     <DockPanel Name="ConfirmPage" Visibility="Collapsed">
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+       <Button Name="Commit" DockPanel.Dock="Right" Content="移入回收站" Style="{StaticResource Primary}" IsEnabled="False"/>
+       <Button Name="CancelReview" Content="取消，返回结果" HorizontalAlignment="Left"/>
+      </DockPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel>
+        <TextBlock Name="ReviewTitle" Text="核对移入回收站的内容" FontSize="18" FontWeight="SemiBold" Foreground="#174E87"/>
+        <TextBlock Name="ReviewPath" Margin="0,14,0,6" TextWrapping="Wrap" FontWeight="SemiBold"/>
+        <TextBlock Name="ReviewCount" TextWrapping="Wrap"/>
+        <CheckBox Name="BypassBin" Content="不经过回收站，永久删除" Margin="0,17,0,0" VerticalContentAlignment="Center" Cursor="Hand" FontWeight="SemiBold" IsChecked="False"/>
+        <Border Name="ReviewNoteBox" CornerRadius="6" Background="#EAF3FF" Padding="12,10" Margin="0,10,0,14">
+         <TextBlock Name="ReviewNote" TextWrapping="Wrap" Foreground="#184C7B" LineHeight="22"/>
+        </Border>
+        <TextBlock Name="TypePrompt" TextWrapping="Wrap"/>
+        <TextBox Name="ConfirmName" Margin="0,9,0,0" Padding="9,7" BorderBrush="#B6C6D8" AutomationProperties.Name="确认目标名称"/>
+       </StackPanel>
+      </ScrollViewer>
+     </DockPanel>
+    </Grid>
+   </Border>
+  </DockPanel>
+  </Grid>
+ </DockPanel>
+</Window>

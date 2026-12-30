@@ -1,0 +1,14 @@
+*.exe
+*.pdb
+*.zip
+*.log
+*.user
+*.tmp
+Thumbs.db
+Desktop.ini
+.vs/
+obj/
+bin/
+/发布/
+/测试/*.png
+/docs/*.html
