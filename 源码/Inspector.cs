@@ -16,8 +16,8 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("Windows 桌面排障助手")]
 [assembly: AssemblyProduct("Windows 桌面排障助手")]
 [assembly: AssemblyDescription("定位窗口所属进程、调整窗口显示、查找和解除文件占用")]
-[assembly: AssemblyVersion("3.4.1.0")]
-[assembly: AssemblyFileVersion("3.4.1.0")]
+[assembly: AssemblyVersion("3.4.2.0")]
+[assembly: AssemblyFileVersion("3.4.2.0")]
 
 namespace Inspector
 {

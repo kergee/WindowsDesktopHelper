@@ -104,12 +104,14 @@ Windows 允许程序在打开文件时约定，其他程序接下来还能对它
 
 ## 给也想试试的朋友
 
-工具现在叫 **Windows 桌面排障助手**，适用于 64 位 Windows 11。下载便携包，解压后双击运行。需要右键入口的，在「文件占用与解锁」里点「添加右键菜单」，以后从「显示更多选项」就能进入。
+工具现在叫 **Windows 桌面排障助手**，适用于 64 位 Windows 11。完整解压便携包，保留旁边的配置文件，双击 EXE 即可。用的是 [Windows 11 自带的 .NET Framework](https://learn.microsoft.com/zh-cn/dotnet/framework/install/on-windows-and-server#windows-11)，一般不用另装。万一打不开，包里的「使用说明.html」可以用浏览器单独打开。
+
+需要右键入口的，在「文件占用与解锁」里点「添加右键菜单」，以后从「显示更多选项」就能进入。
 
 想先试试手，挑一个临时文件夹就好。遇到权限不足、云端协作锁，或者程序正在保存文件，别急着结束进程。
 
 写这个工具之前，我最想加的是「全部终止」。做完那个小实验，我最想提醒自己的是，**再试一次改名。说不定已经可以了。**
 
-[下载 Windows 桌面排障助手 3.4.1](https://github.com/kergee/WindowsDesktopHelper/releases/download/v3.4.1/WindowsDesktopHelper-3.4.1-win-x64.zip)　·　[查看源码和使用说明](https://github.com/kergee/WindowsDesktopHelper)
+[下载 Windows 桌面排障助手 3.4.2](https://github.com/kergee/WindowsDesktopHelper/releases/download/v3.4.2/WindowsDesktopHelper-3.4.2-win-x64.zip)　·　[查看源码和使用说明](https://github.com/kergee/WindowsDesktopHelper)
 
 *配图来自测试程序，路径已替换成演示路径。*

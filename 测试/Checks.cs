@@ -407,7 +407,7 @@ namespace Inspector {
             var illustration=(Border)w.FindName("PreviewWindow");
             var state=(TextBlock)w.FindName("Percent");
             for(int i=0;i<150 && !slider.IsEnabled;i++) await Task.Delay(20);
-            Assert(w.Title=="Windows 桌面排障助手 3.4.1" && ((FrameworkElement)w.FindName("ActView")).IsVisible,"new title and window settings view");
+            Assert(w.Title=="Windows 桌面排障助手 3.4.2" && ((FrameworkElement)w.FindName("ActView")).IsVisible,"new title and window settings view");
             Assert(slider.IsEnabled && start.Percent==100 && slider.Value==100 && !ButtonOf(w,"SetOpacity").IsEnabled && !WindowChanges.Pinned(h),"untouched target starts opaque with no pending change");
             Render(w,"opaque");
             slider.Value=35;

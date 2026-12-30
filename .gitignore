@@ -1,4 +1,5 @@
 *.exe
+*.exe.config
 *.pdb
 *.zip
 *.log
@@ -12,3 +13,4 @@ bin/
 /发布/
 /测试/*.png
 /docs/*.html
+!/docs/quick-start.html

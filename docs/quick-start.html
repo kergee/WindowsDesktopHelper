@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用说明 · Windows 桌面排障助手</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f7;color:#203850;font:16px/1.8 "Microsoft YaHei UI",sans-serif}
+main{max-width:690px;margin:4vh auto;background:#fff;padding:clamp(20px,5vw,48px);border-radius:16px;overflow-wrap:anywhere}
+h1,h2{line-height:1.45;color:#102e4e}h1{margin:.35em 0 .65em;font-size:1.65rem}h2{font-size:1.18rem;margin:1.6em 0 .4em}
+p{margin:.6em 0}a{color:#075bb3;text-underline-offset:4px}small{letter-spacing:1px;color:#076c61;font-weight:bold}
+aside{background:#fff6df;color:#794012;border-left:3px solid #e8a43a;padding:10px 15px;margin:1.2em 0}
+footer{font-size:.9em;margin-top:24px;border-top:1px solid #dce3eb;padding-top:16px;color:#546c81}
+</style>
+<main>
+<small>WINDOWS 11 x64　/　3.4.2</small>
+<h1>Windows 桌面排障助手</h1>
+<p>将整个压缩包解压到本地，双击 <b>Windows桌面排障助手.exe</b>。请保留同目录下的 <b>Windows桌面排障助手.exe.config</b>，它会告诉系统启动所需的版本。</p>
+<h2>双击后打不开？</h2>
+<p>本工具使用 .NET Framework 4.8 或更高的 4.x 版本。<a href="https://learn.microsoft.com/zh-cn/dotnet/framework/install/on-windows-and-server#windows-11">Windows 11 自带 4.8 或 4.8.1</a>，通常直接运行即可。</p>
+<p>如果系统提示版本过低，打开<a href="https://dotnet.microsoft.com/zh-cn/download/dotnet-framework/net481">微软官方下载页</a>，选择「下载 .NET Framework 4.8.1 运行时」。无需开发人员工具包。安装完成后重新打开助手。</p>
+<p>已经安装，仍有框架错误？请查看<a href="https://learn.microsoft.com/zh-cn/dotnet/framework/install/repair">微软修复指南</a>。本工具不会自动下载安装任何软件。</p>
+<h2>想知道弹窗属于谁？</h2>
+<p>把准星拖到目标窗口，松手查看进程编号和路径。目标被挡住时点「延时 3 秒」，将鼠标停在要检查的位置。</p>
+<h2>文件夹改不了名？</h2>
+<p>把目标拖入「文件占用与解锁」。先保存工作，关闭相关文档，按 F5 复检后再试改名。多个程序打开同一路径，未必都需要终止。</p>
+<aside>强制终止可能丢失未保存的工作。解锁会保留原文件，删除需要另行确认，默认移入回收站。</aside>
+<p>需要右键入口时，将程序和配置放到固定目录，再点「添加右键菜单」。以后可从「显示更多选项」打开。移走程序前可先在助手里移除菜单。</p>
+<footer><a href="https://github.com/kergee/WindowsDesktopHelper">项目首页与图文说明</a>　·　此版本未做代码签名</footer>
+</main>
+</html>

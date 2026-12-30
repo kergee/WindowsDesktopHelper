@@ -1,10 +1,12 @@
 # Windows 桌面排障助手
 
-一个给 Windows 11 用的单文件小工具。把准星拖到陌生窗口上，可以查它属于哪个程序。把改不了名的文件夹拖进来，可以查看谁在用它、哪里有共享冲突，再决定是否要关闭程序。
+一个给 Windows 11 用的便携小工具。把准星拖到陌生窗口上，可以查它属于哪个程序。把改不了名的文件夹拖进来，可以查看谁在用它、哪里有共享冲突，再决定是否要关闭程序。
 
-**[下载 3.4.1 便携包（Windows x64）](https://github.com/kergee/WindowsDesktopHelper/releases/download/v3.4.1/WindowsDesktopHelper-3.4.1-win-x64.zip)**　·　[发行说明与校验值](https://github.com/kergee/WindowsDesktopHelper/releases/tag/v3.4.1)　·　[使用说明](使用说明.md)　·　[开发手记和同类工具对比](docs/article.md)
+**[下载 3.4.2 便携包（Windows x64）](https://github.com/kergee/WindowsDesktopHelper/releases/download/v3.4.2/WindowsDesktopHelper-3.4.2-win-x64.zip)**　·　[发行说明与校验值](https://github.com/kergee/WindowsDesktopHelper/releases/tag/v3.4.2)　·　[使用说明](使用说明.md)　·　[开发手记和同类工具对比](docs/article.md)
 
-解压后运行 **Windows桌面排障助手.exe**。使用 Windows 11 自带的 .NET Framework，默认以当前用户权限运行，不依赖 PowerToys。个人项目，发布的 EXE 未做代码签名。
+完整解压后双击 **Windows桌面排障助手.exe**，保留旁边的 **.exe.config** 文件。默认以当前用户权限运行，不依赖 PowerToys。个人项目，发布的 EXE 未做代码签名。
+
+**需要另装 .NET 吗？** 支持 .NET Framework 4.8 或更高的 4.x 版本。[Windows 11 已预装 4.8 或 4.8.1](https://learn.microsoft.com/zh-cn/dotnet/framework/install/on-windows-and-server#windows-11)，通常直接打开即可。如果收到版本提示或打不开，先看[运行环境与微软官方下载](使用说明.md#运行环境)。
 
 | 窗口管理 | 文件占用与解锁 |
 | --- | --- |
@@ -28,7 +30,7 @@
 & .\源码\Build.ps1
 ~~~
 
-默认在根目录生成 EXE。参见[完整测试步骤](使用说明.md#实现参考与验证)和[同一文件的对照实验](docs/verification.md)。本机通过 125 项自动化检查，覆盖临时进程、真实回收站还原、保护路径、目标变化、窗口显示和隔离注册表测试。界面图来自临时样本，显示路径换成了演示路径。
+默认在根目录生成 EXE 和同名的 .exe.config 启动配置。参见[完整测试步骤](使用说明.md#实现参考与验证)和[同一文件的对照实验](docs/verification.md)。本机通过 125 项自动化检查，覆盖临时进程、真实回收站还原、保护路径、目标变化、窗口显示和隔离注册表测试。界面图来自临时样本，显示路径换成了演示路径。
 
 ## 版本沿革
 
@@ -39,3 +41,4 @@
 | 3.2 → 3.3 | 支持勾选无主窗口的后台进程，增加显示效果预览，改名为桌面排障助手。 |
 | 3.4 | 将解锁、批量终止和删除分开，增加写入冲突检测、自动复检及可选的右键入口。 |
 | 3.4.1 | 修正少数情况下发出置顶请求后，目标窗口仍未置顶的问题。 |
+| 3.4.2 | 声明 .NET Framework 4.8 启动要求，便携包附带可离线打开的运行环境说明。 |

@@ -20,4 +20,5 @@ if ($Tests) {
 if (Test-Path -LiteralPath "$PSScriptRoot\Inspector.ico") { $options += "/win32icon:$PSScriptRoot\Inspector.ico" }
 & "$framework\csc.exe" @options @files
 if ($LASTEXITCODE) { throw "编译失败 $LASTEXITCODE" }
-Get-Item -LiteralPath $Output | Select-Object FullName,Length
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'app.config') -Destination "$Output.config"
+Get-Item -LiteralPath $Output,"$Output.config" | Select-Object FullName,Length
